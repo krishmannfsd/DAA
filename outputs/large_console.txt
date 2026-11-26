@@ -1,0 +1,145 @@
+==============================================================================
+ SMART COURIER PLANNER  |  Large dataset (60 locations, 80 parcels)
+==============================================================================
+ Locations: 60   Roads: 131   Parcels: 80   Vehicle capacity: 300 kg
+
+STEP 1: PARCELS AFTER MERGE SORT (priority -> deadline -> fee)
+  # ID    Priority  Deadline Weight   Fee  Value  Destination
+  1 P043  Express        5 h   23kg   256    768  Loc-5
+  2 P075  Express        5 h   16kg   106    318  Loc-34
+  3 P026  Express        6 h   14kg   203    609  Loc-14
+  4 P001  Express        8 h   16kg   105    315  Loc-45
+  5 P056  Express        9 h    3kg   291    873  Loc-6
+  6 P049  Express        9 h   18kg   277    831  Loc-12
+  7 P016  Express        9 h   23kg   138    414  Loc-11
+  8 P073  Express       10 h   11kg    76    228  Loc-32
+  9 P031  Express       10 h    6kg    56    168  Loc-10
+ 10 P077  Express       11 h   14kg   271    813  Loc-46
+ 11 P007  Express       11 h    3kg   236    708  Loc-52
+ 12 P036  Express       11 h   15kg   151    453  Loc-1
+ 13 P046  Standard      10 h   24kg   120    240  Loc-4
+ 14 P080  Standard      10 h   17kg    94    188  Loc-14
+ 15 P054  Standard      11 h   15kg   230    460  Loc-40
+ 16 P064  Standard      12 h   14kg   252    504  Loc-1
+ 17 P024  Standard      12 h   13kg   236    472  Loc-56
+ 18 P038  Standard      12 h   10kg   235    470  Loc-3
+ 19 P050  Standard      13 h   23kg   284    568  Loc-29
+ 20 P060  Standard      13 h    6kg   139    278  Loc-18
+ 21 P042  Standard      15 h   14kg   157    314  Loc-13
+ 22 P033  Standard      16 h   20kg   277    554  Loc-20
+ 23 P074  Standard      16 h   20kg   226    452  Loc-23
+ 24 P021  Standard      18 h   10kg   162    324  Loc-57
+ 25 P012  Standard      18 h   14kg   131    262  Loc-19
+ 26 P040  Standard      18 h   19kg   124    248  Loc-4
+ 27 P066  Standard      19 h   10kg   260    520  Loc-36
+ 28 P028  Standard      20 h    3kg   294    588  Loc-9
+ 29 P055  Standard      20 h   13kg   224    448  Loc-44
+ 30 P059  Standard      20 h   24kg   220    440  Loc-40
+ 31 P076  Standard      20 h   14kg   214    428  Loc-3
+ 32 P008  Standard      20 h    7kg   170    340  Loc-32
+ 33 P048  Standard      20 h   18kg    71    142  Loc-21
+ 34 P062  Standard      21 h   22kg   111    222  Loc-26
+ 35 P051  Standard      23 h   22kg   296    592  Loc-20
+ 36 P034  Standard      23 h    8kg   101    202  Loc-11
+ 37 P011  Standard      24 h    9kg   277    554  Loc-25
+ 38 P025  Standard      24 h    7kg   172    344  Loc-17
+ 39 P045  Standard      24 h   19kg    68    136  Loc-34
+ 40 P068  Economy       21 h   24kg   177    177  Loc-49
+ 41 P078  Economy       21 h    3kg   105    105  Loc-52
+ 42 P072  Economy       21 h   14kg    91     91  Loc-13
+ 43 P017  Economy       22 h   10kg   286    286  Loc-20
+ 44 P061  Economy       22 h   25kg   178    178  Loc-56
+ 45 P013  Economy       22 h   11kg    90     90  Loc-25
+ 46 P079  Economy       23 h   22kg   298    298  Loc-42
+ 47 P032  Economy       23 h    7kg   217    217  Loc-51
+ 48 P003  Economy       24 h   14kg   253    253  Loc-1
+ 49 P027  Economy       24 h   21kg   186    186  Loc-32
+ 50 P019  Economy       25 h   24kg   296    296  Loc-58
+ 51 P053  Economy       25 h    7kg    70     70  Loc-46
+ 52 P063  Economy       26 h    7kg   166    166  Loc-35
+ 53 P065  Economy       26 h   19kg   156    156  Loc-28
+ 54 P052  Economy       26 h    3kg   129    129  Loc-59
+ 55 P029  Economy       27 h   21kg   268    268  Loc-17
+ 56 P057  Economy       27 h   24kg   203    203  Loc-10
+ 57 P023  Economy       27 h   12kg    93     93  Loc-43
+ 58 P070  Economy       29 h   11kg   126    126  Loc-10
+ 59 P022  Economy       29 h   18kg    63     63  Loc-50
+ 60 P020  Economy       32 h   14kg   220    220  Loc-1
+ 61 P067  Economy       33 h    3kg   280    280  Loc-30
+ 62 P058  Economy       34 h   15kg   152    152  Loc-46
+ 63 P002  Economy       36 h   19kg   110    110  Loc-31
+ 64 P071  Economy       36 h    5kg    75     75  Loc-1
+ 65 P014  Economy       37 h    3kg   203    203  Loc-32
+ 66 P005  Economy       37 h   17kg   177    177  Loc-40
+ 67 P010  Economy       37 h   21kg   171    171  Loc-43
+ 68 P039  Economy       38 h   19kg    75     75  Loc-19
+ 69 P041  Economy       39 h   20kg   258    258  Loc-34
+ 70 P015  Economy       39 h   21kg    78     78  Loc-15
+ 71 P044  Economy       40 h   19kg   230    230  Loc-29
+ 72 P009  Economy       41 h    5kg   298    298  Loc-16
+ 73 P069  Economy       41 h   20kg   254    254  Loc-39
+ 74 P018  Economy       41 h   16kg    59     59  Loc-50
+ 75 P037  Economy       42 h   25kg   204    204  Loc-12
+ 76 P006  Economy       43 h   14kg   259    259  Loc-42
+ 77 P035  Economy       43 h    4kg   248    248  Loc-36
+ 78 P004  Economy       43 h   10kg   247    247  Loc-59
+ 79 P030  Economy       45 h   11kg   281    281  Loc-27
+ 80 P047  Economy       45 h   15kg   110    110  Loc-53
+
+------------------------------------------------------------------------------
+TRIP 1   (dispatch at t = 0.00 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 30 parcels, load 300/300 kg, total value 13648
+   Selected: P043, P026, P056, P049, P031, P077, P007, P036, P054, P064, P024, P038, P060, P033, P021, P066, P028, P055, P076, P008, P051, P011, P025, P078, P017, P052, P067, P014, P009, P035
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE + 2-opt
+   Stop order : Depot -> Loc-16 -> Loc-14 -> Loc-57 -> Loc-44 -> Loc-6 -> Loc-36 -> Loc-3 -> Loc-5 -> Loc-30 -> Loc-25 -> Loc-32 -> Loc-12 -> Loc-20 -> Loc-17 -> Loc-10 -> Loc-59 -> Loc-46 -> Loc-1 -> Loc-40 -> Loc-18 -> Loc-56 -> Loc-52 -> Loc-9 -> Depot
+   Full path  : 0 -> 16 -> 14 -> 41 -> 57 -> 44 -> 6 -> 36 -> 49 -> 3 -> 5 -> 30 -> 25 -> 32 -> 12 -> 20 -> 17 -> 59 -> 21 -> 10 -> 21 -> 59 -> 11 -> 7 -> 29 -> 46 -> 23 -> 26 -> 1 -> 26 -> 58 -> 43 -> 31 -> 40 -> 18 -> 24 -> 54 -> 56 -> 52 -> 4 -> 9 -> 2 -> 0
+   Route length: 294.1 km   |   returns at t = 9.55 h
+   Deadline check: all parcels on time
+
+------------------------------------------------------------------------------
+TRIP 2   (dispatch at t = 10.05 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 21 parcels, load 300/300 kg, total value 5857
+   Selected: P075, P001, P016, P073, P050, P042, P074, P012, P059, P034, P079, P032, P003, P053, P063, P020, P071, P041, P006, P004, P030
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE + 2-opt
+   Stop order : Depot -> Loc-35 -> Loc-19 -> Loc-40 -> Loc-27 -> Loc-51 -> Loc-1 -> Loc-23 -> Loc-46 -> Loc-29 -> Loc-34 -> Loc-11 -> Loc-59 -> Loc-45 -> Loc-32 -> Loc-13 -> Loc-42 -> Depot
+   Full path  : 0 -> 35 -> 2 -> 9 -> 19 -> 54 -> 40 -> 31 -> 43 -> 58 -> 26 -> 1 -> 27 -> 51 -> 1 -> 26 -> 23 -> 46 -> 29 -> 34 -> 7 -> 11 -> 59 -> 47 -> 55 -> 45 -> 12 -> 32 -> 30 -> 13 -> 38 -> 42 -> 50 -> 0
+   Route length: 188.8 km   |   returns at t = 16.27 h
+   Deadline check: 6 LATE -> P075 (ETA 13.5h > 5h), P001 (ETA 14.8h > 8h), P016 (ETA 14.0h > 9h) ...
+
+------------------------------------------------------------------------------
+TRIP 3   (dispatch at t = 16.77 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 15 parcels, load 300/300 kg, total value 3165
+   Selected: P046, P080, P040, P062, P027, P019, P029, P057, P070, P058, P005, P010, P044, P069, P037
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE + 2-opt
+   Stop order : Depot -> Loc-14 -> Loc-4 -> Loc-40 -> Loc-43 -> Loc-58 -> Loc-26 -> Loc-46 -> Loc-29 -> Loc-10 -> Loc-32 -> Loc-12 -> Loc-39 -> Loc-17 -> Depot
+   Full path  : 0 -> 16 -> 14 -> 4 -> 56 -> 54 -> 40 -> 31 -> 43 -> 58 -> 26 -> 23 -> 46 -> 29 -> 7 -> 11 -> 59 -> 21 -> 10 -> 53 -> 12 -> 32 -> 12 -> 39 -> 45 -> 20 -> 17 -> 50 -> 0
+   Route length: 195.8 km   |   returns at t = 22.87 h
+   Deadline check: 2 LATE -> P046 (ETA 17.6h > 10h), P080 (ETA 17.2h > 10h)
+
+------------------------------------------------------------------------------
+TRIP 4   (dispatch at t = 23.37 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 14 parcels, load 250/300 kg, total value 1558
+   Selected: P048, P045, P068, P072, P061, P013, P065, P023, P022, P002, P039, P015, P018, P047
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE + 2-opt
+   Stop order : Depot -> Loc-15 -> Loc-56 -> Loc-31 -> Loc-19 -> Loc-43 -> Loc-34 -> Loc-21 -> Loc-53 -> Loc-25 -> Loc-13 -> Loc-28 -> Loc-49 -> Loc-50 -> Depot
+   Full path  : 0 -> 15 -> 16 -> 4 -> 56 -> 54 -> 31 -> 54 -> 19 -> 43 -> 58 -> 26 -> 23 -> 46 -> 29 -> 34 -> 7 -> 11 -> 59 -> 21 -> 53 -> 12 -> 32 -> 25 -> 30 -> 13 -> 48 -> 28 -> 37 -> 49 -> 3 -> 42 -> 50 -> 0
+   Route length: 211.9 km   |   returns at t = 29.86 h
+   Deadline check: 8 LATE -> P048 (ETA 27.0h > 20h), P045 (ETA 26.1h > 24h), P068 (ETA 29.0h > 21h) ...
+
+==============================================================================
+ SUMMARY: 4 trip(s), total distance 890.6 km, parcels delivered 80/80
+ RUNTIME OF MAJOR STEPS:
+   1. Sorting (Merge Sort)          0.080 ms
+   2. Knapsack DP                   2.168 ms
+   3. Dijkstra (all stops)          1.691 ms
+   4. TSP Nearest Neighbour         0.277 ms
+==============================================================================
+ Saved outputs/large_dataset_routes.png, outputs/large_dataset_result.json

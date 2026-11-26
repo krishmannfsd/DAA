@@ -1,0 +1,65 @@
+==============================================================================
+ SMART COURIER PLANNER  |  Small dataset (10 locations, 12 parcels)
+==============================================================================
+ Locations: 10   Roads: 19   Parcels: 12   Vehicle capacity: 50 kg
+
+STEP 1: PARCELS AFTER MERGE SORT (priority -> deadline -> fee)
+  # ID    Priority  Deadline Weight   Fee  Value  Destination
+  1 P06   Express        2 h    6kg   110    330  Badshahpur
+  2 P01   Express        3 h   12kg   180    540  Gurugram Sec-29
+  3 P04   Express        4 h   20kg   250    750  Faridabad
+  4 P11   Express        5 h   11kg   200    600  Faridabad
+  5 P10   Standard       6 h    7kg   130    260  Gurugram Sec-29
+  6 P02   Standard       6 h    8kg   120    240  Manesar
+  7 P08   Standard       7 h    9kg    95    190  Farrukhnagar
+  8 P05   Standard       8 h   10kg   140    280  Palwal
+  9 P03   Economy       10 h   15kg    90     90  Pataudi
+ 10 P09   Economy       11 h   14kg    80     80  Tauru
+ 11 P07   Economy       12 h   18kg   100    100  Nuh
+ 12 P12   Economy       12 h    5kg    60     60  Pataudi
+
+------------------------------------------------------------------------------
+TRIP 1   (dispatch at t = 0.00 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 4 parcels, load 49/50 kg, total value 2220
+   Selected: P06, P01, P04, P11
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE
+   Stop order : Sohna Hub (Depot) -> Badshahpur -> Gurugram Sec-29 -> Faridabad -> Sohna Hub (Depot)
+   Full path  : Sohna Hub (Depot) -> Badshahpur -> Gurugram Sec-29 -> Faridabad -> Sohna Hub (Depot)
+   Route length: 46.3 km   |   returns at t = 1.74 h
+   Deadline check: all parcels on time
+
+------------------------------------------------------------------------------
+TRIP 2   (dispatch at t = 2.24 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 5 parcels, load 49/50 kg, total value 1060
+   Selected: P10, P02, P08, P05, P03
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE
+   Stop order : Sohna Hub (Depot) -> Farrukhnagar -> Pataudi -> Manesar -> Gurugram Sec-29 -> Palwal -> Sohna Hub (Depot)
+   Full path  : Sohna Hub (Depot) -> Farrukhnagar -> Pataudi -> Manesar -> Gurugram Sec-29 -> Faridabad -> Palwal -> Sohna Hub (Depot)
+   Route length: 78.9 km   |   returns at t = 5.27 h
+   Deadline check: all parcels on time
+
+------------------------------------------------------------------------------
+TRIP 3   (dispatch at t = 5.77 h)
+------------------------------------------------------------------------------
+STEP 2: KNAPSACK DP -> 3 parcels, load 37/50 kg, total value 240
+   Selected: P09, P07, P12
+STEP 3: DIJKSTRA shortest paths between depot and stops (all stops reachable)
+STEP 4: NEAREST-NEIGHBOUR TSP ROUTE
+   Stop order : Sohna Hub (Depot) -> Tauru -> Nuh -> Pataudi -> Sohna Hub (Depot)
+   Full path  : Sohna Hub (Depot) -> Tauru -> Nuh -> Sohna Hub (Depot) -> Farrukhnagar -> Pataudi -> Farrukhnagar -> Sohna Hub (Depot)
+   Route length: 59.9 km   |   returns at t = 7.97 h
+   Deadline check: all parcels on time
+
+==============================================================================
+ SUMMARY: 3 trip(s), total distance 185.1 km, parcels delivered 12/12
+ RUNTIME OF MAJOR STEPS:
+   1. Sorting (Merge Sort)          0.012 ms
+   2. Knapsack DP                   0.073 ms
+   3. Dijkstra (all stops)          0.081 ms
+   4. TSP Nearest Neighbour         0.021 ms
+==============================================================================
+ Saved outputs/small_dataset_routes.png, outputs/small_dataset_result.json

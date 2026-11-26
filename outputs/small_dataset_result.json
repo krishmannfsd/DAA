@@ -1,0 +1,95 @@
+{
+ "dataset": "Small dataset (10 locations, 12 parcels)",
+ "total_km": 185.1,
+ "trips": [
+  {
+   "trip": 1,
+   "parcels": [
+    "P06",
+    "P01",
+    "P04",
+    "P11"
+   ],
+   "weight": 49,
+   "value": 2220,
+   "stops": [
+    0,
+    1,
+    2,
+    8
+   ],
+   "path": [
+    0,
+    1,
+    2,
+    8,
+    0
+   ],
+   "km": 46.3
+  },
+  {
+   "trip": 2,
+   "parcels": [
+    "P10",
+    "P02",
+    "P08",
+    "P05",
+    "P03"
+   ],
+   "weight": 49,
+   "value": 1060,
+   "stops": [
+    0,
+    5,
+    4,
+    3,
+    2,
+    7
+   ],
+   "path": [
+    0,
+    5,
+    4,
+    3,
+    2,
+    8,
+    7,
+    0
+   ],
+   "km": 78.9
+  },
+  {
+   "trip": 3,
+   "parcels": [
+    "P09",
+    "P07",
+    "P12"
+   ],
+   "weight": 37,
+   "value": 240,
+   "stops": [
+    0,
+    9,
+    6,
+    4
+   ],
+   "path": [
+    0,
+    9,
+    6,
+    0,
+    5,
+    4,
+    5,
+    0
+   ],
+   "km": 59.9
+  }
+ ],
+ "runtime_ms": {
+  "1. Sorting (Merge Sort)": 0.011,
+  "2. Knapsack DP": 0.07,
+  "3. Dijkstra (all stops)": 0.083,
+  "4. TSP Nearest Neighbour": 0.022
+ }
+}

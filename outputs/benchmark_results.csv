@@ -1,0 +1,87 @@
+experiment,algorithm,size,value_ms_or_metric
+sorting,Merge Sort,100,0.0901
+sorting,Quick Sort,100,0.0761
+sorting,Heap Sort,100,0.0932
+sorting,Insertion Sort,100,0.1687
+sorting,Python sorted (Timsort),100,0.0152
+sorting,Merge Sort,500,0.5625
+sorting,Quick Sort,500,0.5163
+sorting,Heap Sort,500,0.6611
+sorting,Insertion Sort,500,3.8392
+sorting,Python sorted (Timsort),500,0.1053
+sorting,Merge Sort,1000,1.2441
+sorting,Quick Sort,1000,1.1415
+sorting,Heap Sort,1000,1.5409
+sorting,Insertion Sort,1000,16.3466
+sorting,Python sorted (Timsort),1000,0.2412
+sorting,Merge Sort,2000,2.7459
+sorting,Quick Sort,2000,2.5693
+sorting,Heap Sort,2000,3.4901
+sorting,Insertion Sort,2000,67.6312
+sorting,Python sorted (Timsort),2000,0.5277
+sorting,Merge Sort,5000,8.0897
+sorting,Quick Sort,5000,7.3379
+sorting,Heap Sort,5000,10.5801
+sorting,Python sorted (Timsort),5000,1.6314
+knapsack,DP (optimal),10,0.2476
+knapsack,Greedy (approx),10,0.0024
+knapsack_quality,Greedy/DP value %,10,100.0
+knapsack,DP (optimal),50,1.0683
+knapsack,Greedy (approx),50,0.0072
+knapsack_quality,Greedy/DP value %,50,100.0
+knapsack,DP (optimal),100,2.0531
+knapsack,Greedy (approx),100,0.012
+knapsack_quality,Greedy/DP value %,100,99.679
+knapsack,DP (optimal),250,5.5788
+knapsack,Greedy (approx),250,0.0304
+knapsack_quality,Greedy/DP value %,250,99.7744
+knapsack,DP (optimal),500,10.4807
+knapsack,Greedy (approx),500,0.08
+knapsack_quality,Greedy/DP value %,500,99.896
+knapsack,DP (optimal),1000,21.6196
+knapsack,Greedy (approx),1000,0.1595
+knapsack_quality,Greedy/DP value %,1000,99.997
+dijkstra,Binary heap  O((V+E)logV),50,0.0175
+dijkstra,Array  O(V^2),50,0.0496
+dijkstra,Binary heap  O((V+E)logV),100,0.0347
+dijkstra,Array  O(V^2),100,0.1593
+dijkstra,Binary heap  O((V+E)logV),200,0.0771
+dijkstra,Array  O(V^2),200,0.5739
+dijkstra,Binary heap  O((V+E)logV),500,0.228
+dijkstra,Array  O(V^2),500,4.2704
+dijkstra,Binary heap  O((V+E)logV),1000,0.4952
+dijkstra,Array  O(V^2),1000,18.6124
+dijkstra,Binary heap  O((V+E)logV),2000,1.0605
+tsp,Dijkstra matrix (k runs),10,5.3443
+tsp,Nearest Neighbour,10,0.0075
+tsp,NN + 2-opt,10,0.0278
+tsp_len,NN,10,476.2
+tsp_len,NN + 2-opt,10,435.5
+tsp,Dijkstra matrix (k runs),25,12.4622
+tsp,Nearest Neighbour,25,0.0215
+tsp,NN + 2-opt,25,0.1029
+tsp_len,NN,25,874.6
+tsp_len,NN + 2-opt,25,763.4
+tsp,Dijkstra matrix (k runs),50,24.6437
+tsp,Nearest Neighbour,50,0.0683
+tsp,NN + 2-opt,50,0.3757
+tsp_len,NN,50,1138.7
+tsp_len,NN + 2-opt,50,1082.6
+tsp,Dijkstra matrix (k runs),100,50.0531
+tsp,Nearest Neighbour,100,0.238
+tsp,NN + 2-opt,100,2.0318
+tsp_len,NN,100,1628.3
+tsp_len,NN + 2-opt,100,1467.5
+tsp,Dijkstra matrix (k runs),200,100.9175
+tsp,Nearest Neighbour,200,0.9956
+tsp_len,NN,200,2212.7
+tsp_ratio,avg NN/optimal,8,1.0596
+tsp_ratio,max NN/optimal,8,1.2188
+pipeline_small,1. Sorting (Merge Sort),12,0.0202
+pipeline_small,2. Knapsack DP,12,0.0621
+pipeline_small,3. Dijkstra (all stops),12,0.0676
+pipeline_small,4. TSP Nearest Neighbour,12,0.025
+pipeline_large,1. Sorting (Merge Sort),80,0.1019
+pipeline_large,2. Knapsack DP,80,2.13
+pipeline_large,3. Dijkstra (all stops),80,1.729
+pipeline_large,4. TSP Nearest Neighbour,80,0.2546

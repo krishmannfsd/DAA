@@ -1,0 +1,265 @@
+{
+ "name": "Small dataset (10 locations, 12 parcels)",
+ "capacity": 50,
+ "depot": 0,
+ "speed_kmph": 30,
+ "load_time_hr": 0.5,
+ "service_time_hr": 0.1,
+ "nodes": [
+  {
+   "id": 0,
+   "name": "Sohna Hub (Depot)",
+   "x": 17.5,
+   "y": 10.5
+  },
+  {
+   "id": 1,
+   "name": "Badshahpur",
+   "x": 15.7,
+   "y": 19.2
+  },
+  {
+   "id": 2,
+   "name": "Gurugram Sec-29",
+   "x": 19.2,
+   "y": 26.2
+  },
+  {
+   "id": 3,
+   "name": "Manesar",
+   "x": 10.5,
+   "y": 24.5
+  },
+  {
+   "id": 4,
+   "name": "Pataudi",
+   "x": 5.2,
+   "y": 19.2
+  },
+  {
+   "id": 5,
+   "name": "Farrukhnagar",
+   "x": 8.8,
+   "y": 14.0
+  },
+  {
+   "id": 6,
+   "name": "Nuh",
+   "x": 21.0,
+   "y": 2.8
+  },
+  {
+   "id": 7,
+   "name": "Palwal",
+   "x": 29.7,
+   "y": 5.2
+  },
+  {
+   "id": 8,
+   "name": "Faridabad",
+   "x": 28.0,
+   "y": 21.0
+  },
+  {
+   "id": 9,
+   "name": "Tauru",
+   "x": 14.0,
+   "y": 4.2
+  }
+ ],
+ "edges": [
+  [
+   0,
+   1,
+   10.0
+  ],
+  [
+   0,
+   5,
+   9.9
+  ],
+  [
+   0,
+   9,
+   9.1
+  ],
+  [
+   0,
+   8,
+   15.3
+  ],
+  [
+   0,
+   6,
+   10.3
+  ],
+  [
+   1,
+   2,
+   9.0
+  ],
+  [
+   1,
+   3,
+   7.6
+  ],
+  [
+   1,
+   5,
+   10.4
+  ],
+  [
+   2,
+   3,
+   9.0
+  ],
+  [
+   2,
+   8,
+   12.0
+  ],
+  [
+   3,
+   4,
+   7.7
+  ],
+  [
+   4,
+   5,
+   6.6
+  ],
+  [
+   5,
+   9,
+   13.0
+  ],
+  [
+   6,
+   7,
+   12.0
+  ],
+  [
+   6,
+   9,
+   7.5
+  ],
+  [
+   7,
+   8,
+   17.3
+  ],
+  [
+   1,
+   8,
+   15.6
+  ],
+  [
+   4,
+   1,
+   14.5
+  ],
+  [
+   7,
+   0,
+   16.4
+  ]
+ ],
+ "parcels": [
+  {
+   "pid": "P01",
+   "dest": 2,
+   "weight": 12,
+   "priority": 1,
+   "deadline": 3,
+   "fee": 180
+  },
+  {
+   "pid": "P02",
+   "dest": 3,
+   "weight": 8,
+   "priority": 2,
+   "deadline": 6,
+   "fee": 120
+  },
+  {
+   "pid": "P03",
+   "dest": 4,
+   "weight": 15,
+   "priority": 3,
+   "deadline": 10,
+   "fee": 90
+  },
+  {
+   "pid": "P04",
+   "dest": 8,
+   "weight": 20,
+   "priority": 1,
+   "deadline": 4,
+   "fee": 250
+  },
+  {
+   "pid": "P05",
+   "dest": 7,
+   "weight": 10,
+   "priority": 2,
+   "deadline": 8,
+   "fee": 140
+  },
+  {
+   "pid": "P06",
+   "dest": 1,
+   "weight": 6,
+   "priority": 1,
+   "deadline": 2,
+   "fee": 110
+  },
+  {
+   "pid": "P07",
+   "dest": 6,
+   "weight": 18,
+   "priority": 3,
+   "deadline": 12,
+   "fee": 100
+  },
+  {
+   "pid": "P08",
+   "dest": 5,
+   "weight": 9,
+   "priority": 2,
+   "deadline": 7,
+   "fee": 95
+  },
+  {
+   "pid": "P09",
+   "dest": 9,
+   "weight": 14,
+   "priority": 3,
+   "deadline": 11,
+   "fee": 80
+  },
+  {
+   "pid": "P10",
+   "dest": 2,
+   "weight": 7,
+   "priority": 2,
+   "deadline": 6,
+   "fee": 130
+  },
+  {
+   "pid": "P11",
+   "dest": 8,
+   "weight": 11,
+   "priority": 1,
+   "deadline": 5,
+   "fee": 200
+  },
+  {
+   "pid": "P12",
+   "dest": 4,
+   "weight": 5,
+   "priority": 3,
+   "deadline": 12,
+   "fee": 60
+  }
+ ]
+}
